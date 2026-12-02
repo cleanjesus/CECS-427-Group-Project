@@ -46,7 +46,7 @@ The data has limits. It is a historical UK sample of ten accounts. It contains n
 | Dec 2, 2026 | Built 13 validation checks. All pass, including exact reproduction of both pilot accounts, and reruns produce byte-identical outputs. | `Data/cleaned/MANIFEST.sha256` |
 | Dec 2, 2026 | Wrote the preprocessing notes: data dictionary, label maps, exclusions, cross-check against the authors' totals, limitations and open items | `Data/preprocessing_notes.md` |
 | Dec 2, 2026 | Drafted the report dataset section, the Slide 3 figure and speaker notes | `Member_2_Report_and_Slide.md`, `Data/make_slide3_figure.py` |
-| _date_ | Sent the files to Member 3 (@kviruz27) for verification | `Member_2_Handoff.md` |
+| _date_ | Sent the files to Member 3 (@kviruz27) for verification | |
 | _date_ | Resolved Member 3 feedback; tagged the verified version | v1.0 |
 | _date_ | Released the verified dataset to Members 1, 4, 5 and 7 | |
 | _date_ | Presented Slide 3 | |

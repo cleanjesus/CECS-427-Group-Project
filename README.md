@@ -17,11 +17,7 @@ Only what the team needs to build, verify, and present the project. No personal 
 ```
 .
 ├── README.md                                      ← you are here
-├── INSTRUCTIONS.md                                Assignment (Canvas, Dec 1 → superseded by Dec 7)
-├── CECS_427_Project_Reference.md                  Current requirements + lecture map (Canvas screenshots)
 ├── The_Bets_You_Never_Hear_About_Final.md         Team's finalized project plan
-├── Member_2_Instructions.md                       Member 2 role spec (this task)
-├── Member_2_Handoff.md                            Ready-to-send messages (Member 3 → team)
 ├── Member_2_Report_and_Slide.md                   Member 2 report text + Slide 3 notes + contribution log
 └── Data/
     ├── raw/
@@ -84,7 +80,7 @@ Two runs on the unchanged workbook must produce byte-identical hashes in `Data/c
    - **Member 5** @datonekiddo — dates + odds returns
    - **Member 7** @Kazuma — Bayes + partial-update sensitivity
    - **Member 6** @johongir — disclosure card + game theory (uses `account_summary.csv`)
-3. Everyone analyzes the *same* verified CSVs. See [`Member_2_Handoff.md`](Member_2_Handoff.md) for ready-to-send messages.
+3. Everyone analyzes the *same* verified CSVs.
 
 ## Project plan (the 4 analyses)
 
@@ -98,7 +94,7 @@ Two runs on the unchanged workbook must produce byte-identical hashes in `Data/c
 
 Proposed solution: a standardized **complete-record disclosure card** (settled picks, W/L, win rate, coverage, update-only rate, gap in pp) — evaluated by how many outcomes/losses become visible (Member 6).
 
-See [`The_Bets_You_Never_Hear_About_Final.md`](The_Bets_You_Never_Hear_About_Final.md) for the full plan, and [`CECS_427_Project_Reference.md`](CECS_427_Project_Reference.md) as the final requirements safety check.
+See [`The_Bets_You_Never_Hear_About_Final.md`](The_Bets_You_Never_Hear_About_Final.md) for the full plan.
 
 ## Limits (don't overclaim)
 
