@@ -23,7 +23,7 @@ OUT_DIR = DATA_DIR / "cleaned"
 RAW_SHA256 = "2b2e81cac717093e45eded5b5f5d120652a25b77e4391e51aaad4c9858bf0a83"
 
 # Account worksheets in workbook order. Types match the workbook's own Summaries sheet
-# (operator total 1,950 rows and affiliate total 1,955 rows); pending Member 3 confirmation.
+# (operator total 1,950 rows and affiliate total 1,955 rows); pending verification.
 ACCOUNT_SHEETS = {
     "SkyBet": "Operator",
     "PaddyPower": "Operator",

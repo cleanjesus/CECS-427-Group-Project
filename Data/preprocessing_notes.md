@@ -1,8 +1,7 @@
 # Preprocessing Notes: SocialMediaBetTracker
 
 **Project:** The Bets You Never Hear About (CECS 427)
-**Prepared by:** Member 2, Jesus Santiago (@yusi), Data Acquisition & Preprocessing
-**Dataset version:** v0.1, pending Member 3 verification (prepared Dec 2, 2026)
+**Dataset version:** v0.1, pending independent verification (prepared Dec 2, 2026)
 
 ## 1. Source
 
@@ -39,7 +38,7 @@ There are 12 worksheets. Ten are account sheets with one row per advertised bet.
 | Football Tips | Affiliate | 1 | 127 | 126 |
 | **Total** | | | | **3,905** |
 
-**Account types.** These are not guessed. In the `Summaries` sheet, the authors' operator total of 1,950 bets equals the first five sheets combined, and their affiliate total of 1,955 equals the last five. The per-sheet counts above also equal the authors' "Total Bets Advertised" column. *Pending confirmation by Member 3.*
+**Account types.** These are not guessed. In the `Summaries` sheet, the authors' operator total of 1,950 bets equals the first five sheets combined, and their affiliate total of 1,955 equals the last five. The per-sheet counts above also equal the authors' "Total Bets Advertised" column. *Pending verification.*
 
 **Columns used.** Every account sheet has the same ten recorded fields in columns A to J:
 - Date First Advertised
@@ -66,7 +65,7 @@ The script prints every skipped row on each run.
 Each record is **one original account row, meaning one distinct advertised recommendation**.
 - Repeat advertising of the same pick is captured by `promotion_count`. Rows are never expanded by it.
 - Recommendations from different accounts on the same event stay separate.
-- No rows were deleted as duplicates. Rows that repeat the same date, description, bet type and odds within one account are flagged `suspected_duplicate_review` (44 rows: PaddyPower 34, Coral 6, Bet365 4). These descriptions are generic: "Draw" appears 40 times, with two each of "4-4 draw" and "no goal". They most likely refer to different matches on the same day, so all are kept for Member 3 to decide.
+- No rows were deleted as duplicates. Rows that repeat the same date, description, bet type and odds within one account are flagged `suspected_duplicate_review` (44 rows: PaddyPower 34, Coral 6, Bet365 4). These descriptions are generic: "Draw" appears 40 times, with two each of "4-4 draw" and "no goal". They most likely refer to different matches on the same day, so all are kept pending verification.
 
 ## 4. Data dictionary
 
@@ -140,7 +139,7 @@ Raw values are stripped of surrounding spaces and compared case-insensitively. A
 | blank | MISSING. **Not** treated as NO. |
 | N/A (11 William Hill rows), Price boost (1 PaddyPower row, apparently entered in the wrong column) | UNKNOWN, flagged `update_label_unrecognised` |
 
-**Type of Bet.** Labels are mapped only where the meaning is clear: "Single␠" becomes Single. "Singe game multibet" (Winners Enclosure row 189) and "Same game multibet" (FootySuperTips rows 190 and 198) become Single game multibet. All other labels are kept as written: Single, Double, Treble, Accumulator, Lucky 15, Single game multibet, and Single game multibet double, treble and accumulator. *The "Same game" mapping is for Member 3 to confirm.*
+**Type of Bet.** Labels are mapped only where the meaning is clear: "Single␠" becomes Single. "Singe game multibet" (Winners Enclosure row 189) and "Same game multibet" (FootySuperTips rows 190 and 198) become Single game multibet. All other labels are kept as written: Single, Double, Treble, Accumulator, Lucky 15, Single game multibet, and Single game multibet double, treble and accumulator. *The "Same game" mapping is pending verification.*
 
 ## 6. Data-quality flags (not exclusions)
 
@@ -153,7 +152,7 @@ Missing or invalid odds, dates or promotion counts never remove an otherwise set
 | update_label_unrecognised | 12 | See the update map above |
 | suspected_duplicate_review | 44 | See section 3 |
 
-No recommendation row has a missing or invalid date, bet type or promotion count. Valid odds exist for 3,552 of the 3,558 settled picks, which supports Member 5's equal-stake return calculations.
+No recommendation row has a missing or invalid date, bet type or promotion count. Valid odds exist for 3,552 of the 3,558 settled picks, which supports the equal-stake return calculations.
 
 ## 7. Results
 
@@ -215,7 +214,7 @@ The script prints PASS or FAIL for each check below and exits with code 1 if any
 | My Racing Tips | 115/539 | 116/544 |
 | FootyAccumulators | 10/87 | 11/86 |
 
-Each difference corresponds to raw spelling variants that this script maps: "Win␠", "Won", "Wins", "Wiin", "Lose␠", "Loss", "Lost" and "Los". The authors' formulas appear to count only exact labels. The FootyAccumulators difference cannot come from labels, because its raw labels are exactly 11 "Win" and 86 "Lose", which also matches the pilot. *Flagged for Member 3 review.*
+Each difference corresponds to raw spelling variants that this script maps: "Win␠", "Won", "Wins", "Wiin", "Lose␠", "Loss", "Lost" and "Los". The authors' formulas appear to count only exact labels. The FootyAccumulators difference cannot come from labels, because its raw labels are exactly 11 "Win" and 86 "Lose", which also matches the pilot. *Flagged for verification.*
 
 ## 9. How to run
 
@@ -237,8 +236,8 @@ Versions used: Python 3.14, pandas 3.1.2, openpyxl 3.1.5. The run takes about 15
 **Which file to use:**
 - **Primary analysis:** `settled_picks.csv` and `explicit_updates.csv`.
 - **Sensitivity analysis:** filter `settled_picks.csv` on `partial_or_explicit_update`.
-- **Graphs and HITS (Members 1 and 4):** `account`, `bet_type`, `outcome` and `update_status`.
-- **Temporal analysis and returns (Member 5):** `promotion_date` and `decimal_odds`, which are valid on 3,552 settled rows.
+- **Graphs and HITS:** `account`, `bet_type`, `outcome` and `update_status`.
+- **Temporal analysis and returns:** `promotion_date` and `decimal_odds`, which are valid on 3,552 settled rows.
 
 ## 10. Limitations
 
@@ -249,7 +248,7 @@ Versions used: Python 3.14, pandas 3.1.2, openpyxl 3.1.5. The run takes about 15
 - **Exclusions.** Unresolved, void, blank and mixed-result bets (347 rows) are excluded from win rates. 284 of the 292 unresolved rows belong to operators, so operator settled records are a smaller share of what they advertised.
 - **Ten accounts only.** Operator versus affiliate patterns describe these accounts. They do not generalize to all accounts.
 
-## 11. Open items for Member 3
+## 11. Open verification items
 
 1. Confirm the account-type assignment (section 2).
 2. Review the 44 `suspected_duplicate_review` rows (section 3).
@@ -262,4 +261,4 @@ Versions used: Python 3.14, pandas 3.1.2, openpyxl 3.1.5. The run takes about 15
 
 | Version | Date | Change |
 |---|---|---|
-| v0.1 | Dec 2, 2026 | Initial combined dataset, all validation checks passed; sent to Member 3 for verification |
+| v0.1 | Dec 2, 2026 | Initial combined dataset, all validation checks passed; awaiting independent verification |

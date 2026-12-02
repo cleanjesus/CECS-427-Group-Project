@@ -2,100 +2,81 @@
 
 Investigating selective reporting in online sports betting communities.
 
-Sports betting accounts often post their wins but rarely follow up on their losses. This project compares an account's *complete* settled record against the *subset* it actually reports to followers, quantifies the distortion, and models a practical disclosure fix — using graph theory, HITS, Bayes' rule, and game theory from CECS 427.
+Sports betting accounts often post their wins but rarely follow up on their losses. This project compares each account's *complete* settled record with the *subset* it explicitly reports to followers, measures the gap, and evaluates a complete-record disclosure as a fix. It applies four course concepts: affiliation graphs, HITS, Bayes' rule and game theory.
 
-**Course:** CECS 427 · Dynamic Networks (Fall 2026)  
-**Team project:** 5 operators + 5 affiliates, UK Twitter, Sept 16–29, 2019 (Houghton’s SocialMediaBetTracker workbook)  
-**Final deliverables:** 4-page report + 9-slide presentation + per-member contribution log — due **Dec 7, 2026, 11:59 p.m.**
+**Course:** CECS 427, Dynamic Networks (Fall 2026)
+**Deliverables:** four-page report, nine-slide presentation and member contribution document, due **Dec 7, 2026 at 11:59 p.m.**
 
-> Pilot example: *Football Tips* explicitly updated 12 picks — all wins (100%). Its complete record is 29 wins / 96 losses (23.2%). The 76.8-point gap is what this project measures across all 10 accounts.
+> **Opening example:** Football Tips explicitly updated followers on 12 bets, and all 12 won. Its complete record is 29 wins and 96 losses, a 23.2% win rate. That 76.8-point gap is what the project measures across all ten accounts.
 
-## What's in this repo
-
-Only what the team needs to build, verify, and present the project. No personal dev files (`.venv/`, `.Rhistory`) are included.
+## Repository contents
 
 ```
 .
-├── README.md                                      ← you are here
-├── The_Bets_You_Never_Hear_About_Final.md         Team's finalized project plan
-├── Member_2_Report_and_Slide.md                   Member 2 report text + Slide 3 notes + contribution log
+├── README.md
+├── The_Bets_You_Never_Hear_About_Final.md   Finalized project plan: questions, methods, roles, schedule
+├── Report/
+│   └── dataset_section.md                   Draft report text and Slide 3 content for the dataset
+├── requirements.txt
 └── Data/
-    ├── raw/
-    │   └── SocialMediaBetTracker.xlsx             Original Mendeley workbook, unmodified (read-only)
-    ├── preprocess_bets.py                         Reproducible cleaning script (pandas + openpyxl)
-    ├── make_slide3_figure.py                      Generates the Slide 3 pipeline figure
-    ├── preprocessing_notes.md                     Data dictionary, label maps, exclusions, checks, limits
-    ├── cleaned/                                   Analysis exports
-    │   ├── all_picks.csv                          3,905 recommendations (settled + excluded)
-    │   ├── settled_picks.csv                      3,558 eligible WIN/LOSS picks
-    │   ├── explicit_updates.csv                   168 picks with update = Yes
-    │   ├── account_summary.csv                    Per-account counts, rates, coverage
-    │   └── MANIFEST.sha256                        Checksums (reruns must match)
-    └── figures/
-        └── slide3_pipeline.png                    Slide 3 visual (regenerate with make_slide3_figure.py)
+    ├── raw/SocialMediaBetTracker.xlsx       Original workbook from Mendeley Data, unmodified
+    ├── preprocess_bets.py                   Cleaning script; rebuilds everything in cleaned/
+    ├── make_slide3_figure.py                Builds figures/slide3_pipeline.png
+    ├── preprocessing_notes.md               Data dictionary, coding rules, exclusions, checks, limitations
+    ├── cleaned/
+    │   ├── all_picks.csv                    3,905 recommendations, including excluded rows
+    │   ├── settled_picks.csv                3,558 settled wins and losses
+    │   ├── explicit_updates.csv             168 settled picks with an explicit "Yes" update
+    │   ├── account_summary.csv              Per-account counts and rates
+    │   └── MANIFEST.sha256                  Output checksums for reproducibility
+    └── figures/slide3_pipeline.png
 ```
 
-## Member 2 — Data Acquisition & Preprocessing (this repo's foundation)
+## The dataset
 
-Member 2's job is to turn the raw workbook into one traceable, analysis-ready table that never claims more than it can see.
+The source is Houghton's [SocialMediaBetTracker](https://data.mendeley.com/datasets/jwwkwj9wpc/1) workbook. It records bets advertised on Twitter by five UK gambling operators (SkyBet, PaddyPower, Bet365, Coral and William Hill) and five affiliates (FootyAccumulators, FootySuperTips, Winners Enclosure, My Racing Tips and Football Tips), first advertised between September 16 and 29, 2019.
 
-**Unit of analysis:** one original account row = one advertised recommendation. Repeat ads are counted via `promotion_count`, not by duplicating rows. Every record keeps `source_sheet` + `source_row` (`record_id = <slug>-r<row>`).
+| Stage | Count |
+|---|---:|
+| Recommendations, one row per advertised pick | 3,905 |
+| Settled picks (wins and losses) | 3,558 (715 W / 2,843 L) |
+| Excluded: unresolved, void, mixed-result or blank outcome | 347 |
+| Settled picks with an explicit "Yes" update | 168 (140 W / 28 L) |
 
-**Coding rules that matter:**
-- *Settled* = unambiguous WIN or LOSS only. VOID, N/A (unresolved), blank, and mixed-result rows are excluded with a reason — never inferred.
-- *Explicit update* = `Update on Bet Success = Yes` only. Blank = **MISSING**, never “No.”
-- Two “Partial” updates (both Winners Enclosure losses) are excluded from the primary rate and used only for the sensitivity check.
-- Missing/invalid odds, dates, or counts are flagged in `quality_flags` — they do **not** drop a settled pick.
-- Rates with a zero denominator are **blank / undefined**, never `0` (e.g. PaddyPower / Bet365 / William Hill have no explicit updates).
+The coding rules that matter for every analysis:
+- **Settled** means an unambiguous win or loss. Void, unresolved and mixed-result bets are excluded with a recorded reason, and no outcome is ever inferred.
+- **Explicit update** means the workbook records "Yes". A blank update field is coded `MISSING`, not "No". The two "Partial" updates are used only in the sensitivity check.
+- **Traceability:** every row keeps its source sheet and Excel row, so `record_id` `footballtips-r2` is row 2 of the Football Tips sheet.
+- **Undefined rates are blank, not 0.** PaddyPower, Bet365 and William Hill posted no explicit updates, so their update-only win rates are undefined.
 
-**Key totals (v0.1, all 13 built-in checks pass):**
-- 3,905 recommendations → 3,558 settled (715 W / 2,843 L) + 347 excluded
-- 168 explicit updates: 140 wins / 28 losses
-- Overall win rate: 20.1% settled vs 83.3% among explicit updates
-- Pilot check exact: Football Tips 29/96 + 12/0; FootyAccumulators 11/86 + 4/0
+Full column definitions and every cleaning decision are in [`Data/preprocessing_notes.md`](Data/preprocessing_notes.md).
 
-Full dictionary, maps, and cross-check vs. the authors’ `Summaries` sheet: [`Data/preprocessing_notes.md`](Data/preprocessing_notes.md)
+## Which file to use
 
-## How to run the pipeline
+| Analysis | Files and columns |
+|---|---|
+| Affiliation graphs and weighted degree | `settled_picks.csv` (complete graph) and `explicit_updates.csv` (follow-up graph), using `account`, `bet_type`, `outcome` |
+| HITS | Same two graphs, with identical settings on each |
+| Bayes' rule, P(W \| U) vs P(W) | `account_summary.csv`, or count directly from `settled_picks.csv` using `outcome` and `explicit_update` |
+| Partial-update sensitivity | `settled_picks.csv` filtered on `partial_or_explicit_update` |
+| Promotion-date cohorts and equal-stake returns | `settled_picks.csv`, using `promotion_date` and `decimal_odds` (valid on 3,552 settled rows) |
+| Disclosure card and evaluation | `account_summary.csv` |
+
+## Running the pipeline
 
 ```bash
-# from this folder
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python Data/preprocess_bets.py
-# → writes Data/cleaned/*.csv + MANIFEST.sha256, prints PASS/FAIL (exit 1 on failure)
-
-.venv/bin/python Data/make_slide3_figure.py
-# → regenerates Data/figures/slide3_pipeline.png
+.venv/bin/python Data/preprocess_bets.py      # rebuilds Data/cleaned/ and prints validation checks
+.venv/bin/python Data/make_slide3_figure.py   # rebuilds the Slide 3 figure
 ```
 
-Two runs on the unchanged workbook must produce byte-identical hashes in `Data/cleaned/MANIFEST.sha256`. If a pilot count ever disagrees, stop and review with Member 3 — don't tune the rules to fit.
+The script prints PASS or FAIL for 13 checks, including exact reproduction of the pilot counts, and exits with an error if any check fails. Two runs on the unchanged workbook produce identical files, which you can confirm against `Data/cleaned/MANIFEST.sha256`.
 
-## Team workflow & handoff
+## Status
 
-1. **Member 2** (this repo) → sends `Data/` to **Member 3** (@kviruz27) for independent verification of source, account types, pilot counts, maps, exclusions, and odds.
-2. After Member 3 signs off, tag **v1.0 verified** and release to:
-   - **Member 1** @Van_ish — graphs
-   - **Member 4** @dave — degree + HITS
-   - **Member 5** @datonekiddo — dates + odds returns
-   - **Member 7** @Kazuma — Bayes + partial-update sensitivity
-   - **Member 6** @johongir — disclosure card + game theory (uses `account_summary.csv`)
-3. Everyone analyzes the *same* verified CSVs.
+The dataset is **v0.1** and is awaiting independent verification. The open questions are listed in section 11 of the preprocessing notes. Once it is verified it becomes v1.0, and everyone should run their analysis on that same version.
 
-## Project plan (the 4 analyses)
+## Limitations
 
-| Concept | Question | Member |
-|---|---|---|
-| Affiliation graphs (2 weighted bipartite) | What’s promoted vs. disclosed? | 1 + 4 |
-| HITS (hub=account, authority=category) | Does disclosure change category prominence? | 4 |
-| Bayes’ rule (P(W\|U) vs P(W)) | How much do updates inflate apparent success? | 7 |
-| Game theory (promoter vs platform) | When would enforcement be a best response? | 6 |
-| Temporal + equal-stake returns | Do cohorts / odds change the picture? | 5 |
-
-Proposed solution: a standardized **complete-record disclosure card** (settled picks, W/L, win rate, coverage, update-only rate, gap in pp) — evaluated by how many outcomes/losses become visible (Member 6).
-
-See [`The_Bets_You_Never_Hear_About_Final.md`](The_Bets_You_Never_Hear_About_Final.md) for the full plan.
-
-## Limits (don't overclaim)
-
-Historical UK data (2019), 10 accounts only. No follower exposure/beliefs/decisions, no update timestamps (`promotion_date` = first ad date only), and blank update fields don’t prove “no update.” Everything here is descriptive — a basis for disclosure, not a causal claim about followers.
+The data is a historical UK sample of ten accounts from 2019. It contains no information about followers' exposure, beliefs or decisions. It also records only the date a bet was first advertised, not when an update was posted, and a blank update field doesn't prove an update never happened. Findings should be presented as descriptive, not causal.
