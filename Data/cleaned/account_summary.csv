@@ -1,0 +1,11 @@
+account,account_type,total_rows,settled,settled_wins,settled_losses,excluded_total,excluded_void,excluded_unresolved,excluded_missing_outcome,excluded_ambiguous,excluded_unknown,explicit_updated_wins,explicit_updated_losses,explicit_updated_total,partial_updated_wins,partial_updated_losses,update_status_missing_settled,update_status_no_settled,update_status_unknown_settled,settled_with_valid_odds,settled_win_rate_pct,explicit_update_win_rate_pct,partial_or_explicit_win_rate_pct,explicit_coverage_pct,explicit_update_rate_wins_pct,explicit_update_rate_losses_pct,win_rate_difference_pp,undefined_rates
+SkyBet,Operator,72,34,4,30,38,0,38,0,0,0,4,0,4,0,0,26,4,0,34,11.76,100.0,100.0,11.76,100.0,0.0,88.24,
+PaddyPower,Operator,1076,937,185,752,139,6,127,6,0,0,0,0,0,0,0,936,0,1,936,19.74,,,0.0,0.0,0.0,,explicit_update_win_rate_pct;partial_or_explicit_win_rate_pct;win_rate_difference_pp
+Bet365,Operator,315,277,58,219,38,0,38,0,0,0,0,0,0,0,0,277,0,0,277,20.94,,,0.0,0.0,0.0,,explicit_update_win_rate_pct;partial_or_explicit_win_rate_pct;win_rate_difference_pp
+Coral,Operator,392,325,75,250,67,0,67,0,0,0,1,0,1,0,0,323,1,0,325,23.08,100.0,100.0,0.31,1.33,0.0,76.92,
+William Hill,Operator,95,81,2,79,14,0,14,0,0,0,0,0,0,0,0,78,0,3,81,2.47,,,0.0,0.0,0.0,,explicit_update_win_rate_pct;partial_or_explicit_win_rate_pct;win_rate_difference_pp
+FootyAccumulators,Affiliate,99,97,11,86,2,1,1,0,0,0,4,0,4,0,0,93,0,0,97,11.34,100.0,100.0,4.12,36.36,0.0,88.66,
+FootySuperTips,Affiliate,690,679,155,524,11,4,7,0,0,0,20,1,21,0,0,657,1,0,679,22.83,95.24,95.24,3.09,12.9,0.19,72.41,
+Winners Enclosure,Affiliate,361,343,80,263,18,18,0,0,0,0,50,10,60,0,2,280,1,0,342,23.32,83.33,80.65,17.49,62.5,3.8,60.01,
+My Racing Tips,Affiliate,679,660,116,544,19,12,0,0,7,0,49,17,66,0,0,594,0,0,656,17.58,74.24,74.24,10.0,42.24,3.12,56.66,
+Football Tips,Affiliate,126,125,29,96,1,1,0,0,0,0,12,0,12,0,0,113,0,0,125,23.2,100.0,100.0,9.6,41.38,0.0,76.8,
