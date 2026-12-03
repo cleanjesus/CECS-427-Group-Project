@@ -75,7 +75,7 @@ The script prints PASS or FAIL for 13 checks, including exact reproduction of th
 
 ## Status
 
-The dataset is **v0.2**. The data audit's corrections are applied and every audit item is resolved (section 11 of the preprocessing notes). It becomes **v1.0** once the audit signs off on this version, and everyone should then use that same version.
+The dataset is **v1.0 (verified)**, tagged [`v1.0`](https://github.com/cleanjesus/CECS-427-Group-Project/releases/tag/v1.0). The data audit is signed off and every item is resolved (section 11 of the preprocessing notes). Everyone should use this version for their final numbers.
 
 One number to report carefully: FootyAccumulators is **11/97 (11.34%)** in our data, while the published study shows 10/97. A formula in the source workbook points at the wrong sheet for one winning bet (details in section 8 of the notes).
 

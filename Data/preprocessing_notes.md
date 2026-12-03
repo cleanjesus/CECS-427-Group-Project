@@ -1,7 +1,7 @@
 # Preprocessing Notes: SocialMediaBetTracker
 
 **Project:** The Bets You Never Hear About (CECS 427)
-**Dataset version:** v0.2, data audit corrections applied (Dec 3, 2026); awaiting final sign-off as v1.0
+**Dataset version:** v1.0, verified (Dec 3, 2026)
 
 ## 1. Source
 
@@ -277,3 +277,4 @@ Versions used: Python 3.14, pandas 3.1.2, openpyxl 3.1.5. The run takes about 15
 |---|---|---|
 | v0.1 | Dec 2, 2026 | Initial combined dataset, all validation checks passed; awaiting independent verification |
 | v0.2 | Dec 3, 2026 | Data audit corrections: gap rounding fix (My Racing Tips only), citation, wording, and source root causes for the differences from the authors' totals. Row-level data unchanged. |
+| v1.0 | Dec 3, 2026 | Data audit signed off; released for team analysis. Data identical to v0.2. |
