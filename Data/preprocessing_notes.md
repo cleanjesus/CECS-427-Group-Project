@@ -1,7 +1,7 @@
 # Preprocessing Notes: SocialMediaBetTracker
 
 **Project:** The Bets You Never Hear About (CECS 427)
-**Dataset version:** v0.1, pending independent verification (prepared Dec 2, 2026)
+**Dataset version:** v0.2, data audit corrections applied (Dec 3, 2026); awaiting final sign-off as v1.0
 
 ## 1. Source
 
@@ -14,9 +14,9 @@
 | Saved as | `Data/raw/SocialMediaBetTracker.xlsx` (read-only, unmodified) |
 | Size | 36,682,529 bytes |
 | SHA-256 | `2b2e81cac717093e45eded5b5f5d120652a25b77e4391e51aaad4c9858bf0a83` |
-| Related study | Houghton & McNeil, observational study of bets advertised on Twitter by operators and affiliates |
+| Related study | Houghton, S. P. B., & Moss, M. (2023). Assessing the bets advertised on Twitter by gambling operators and gambling affiliates – an observational study incorporating simulation data to measure bet success. *International Gambling Studies, 23*(2), 225–238. https://doi.org/10.1080/14459795.2022.2114527 |
 
-**Scope.** The data covers bets advertised on Twitter by five UK gambling operators and five gambling affiliates. First-advertised dates run from 2019-09-16 to 2019-09-29. This is a historical UK case study. It says nothing about U.S. prevalence in 2026, and it contains no information about followers.
+**Scope.** The data covers bets advertised on Twitter by five UK gambling operators and five gambling affiliates. In the analyzed export, first-advertised dates run from 2019-09-16 to 2019-09-29. The published study's Methods give September 16–28, so describe the window as the first-advertised dates in this export. This is a historical UK case study. It says nothing about U.S. prevalence in 2026, and it contains no information about followers.
 
 ## 2. Workbook structure
 
@@ -38,7 +38,7 @@ There are 12 worksheets. Ten are account sheets with one row per advertised bet.
 | Football Tips | Affiliate | 1 | 127 | 126 |
 | **Total** | | | | **3,905** |
 
-**Account types.** These are not guessed. In the `Summaries` sheet, the authors' operator total of 1,950 bets equals the first five sheets combined, and their affiliate total of 1,955 equals the last five. The per-sheet counts above also equal the authors' "Total Bets Advertised" column. *Pending verification.*
+**Account types.** These are not guessed. In the `Summaries` sheet, the authors' operator total of 1,950 bets equals the first five sheets combined, and their affiliate total of 1,955 equals the last five. The per-sheet counts above also equal the authors' "Total Bets Advertised" column. *Verified* against the published study's Methods and Table 1, which also identify Football Tips as the renamed LiveFootball account.
 
 **Columns used.** Every account sheet has the same ten recorded fields in columns A to J:
 - Date First Advertised
@@ -65,7 +65,7 @@ The script prints every skipped row on each run.
 Each record is **one original account row, meaning one distinct advertised recommendation**.
 - Repeat advertising of the same pick is captured by `promotion_count`. Rows are never expanded by it.
 - Recommendations from different accounts on the same event stay separate.
-- No rows were deleted as duplicates. Rows that repeat the same date, description, bet type and odds within one account are flagged `suspected_duplicate_review` (44 rows: PaddyPower 34, Coral 6, Bet365 4). These descriptions are generic: "Draw" appears 40 times, with two each of "4-4 draw" and "no goal". They most likely refer to different matches on the same day, so all are kept pending verification.
+- No rows were deleted as duplicates. Rows that repeat the same date, description, bet type and odds within one account are flagged `suspected_duplicate_review` (44 rows: PaddyPower 34, Coral 6, Bet365 4). These descriptions are generic: "Draw" appears 40 times, with two each of "4-4 draw" and "no goal". The 44 rows form 20 groups, and ten groups differ in outcome or promotion count; for example, PaddyPower rows 206 and 221 are both "Draw" at 3.5 on September 18 but one won and one lost. The workbook's Other Notes column is blank for these rows, so nothing identifies them as the same pick. *Verified:* all 44 are retained as separate recommendations.
 
 ## 4. Data dictionary
 
@@ -111,7 +111,7 @@ The files are `all_picks.csv`, `settled_picks.csv` and `explicit_updates.csv`. A
   - `explicit_coverage_pct`: updated settled / settled.
   - `explicit_update_rate_wins_pct`: updated wins / wins.
   - `explicit_update_rate_losses_pct`: updated losses / losses.
-  - `win_rate_difference_pp`: the update-only win rate minus the settled win rate, in percentage points.
+  - `win_rate_difference_pp`: the update-only win rate minus the settled win rate, in percentage points. It is computed from the unrounded fractions and rounded once, so it can differ by 0.01 from subtracting the two displayed rates.
 - **`undefined_rates`:** any rate whose denominator is zero is left **blank (undefined), never 0**, and is named in this column.
 
 ## 5. Label maps
@@ -137,9 +137,11 @@ Raw values are stripped of surrounding spaces and compared case-insensitively. A
 | No | NO |
 | Partial | PARTIAL |
 | blank | MISSING. **Not** treated as NO. |
-| N/A (11 William Hill rows), Price boost (1 PaddyPower row, apparently entered in the wrong column) | UNKNOWN, flagged `update_label_unrecognised` |
+| N/A (William Hill rows 2–12), Price boost (PaddyPower row 402) | UNKNOWN, flagged `update_label_unrecognised` |
 
-**Type of Bet.** Labels are mapped only where the meaning is clear: "Single␠" becomes Single. "Singe game multibet" (Winners Enclosure row 189) and "Same game multibet" (FootySuperTips rows 190 and 198) become Single game multibet. All other labels are kept as written: Single, Double, Treble, Accumulator, Lucky 15, Single game multibet, and Single game multibet double, treble and accumulator. *The "Same game" mapping is pending verification.*
+PaddyPower row 402 records "No" in the inducement column and "Price boost" in the update column, so the inducement appears to have been entered one column to the right. Nothing in the row records an update, so it stays UNKNOWN. *Verified:* all 12 rows stay UNKNOWN. The 4 that are settled stay in the complete record with no confirmed explicit update.
+
+**Type of Bet.** Labels are mapped only where the meaning is clear: "Single␠" becomes Single. "Singe game multibet" (Winners Enclosure row 189) and "Same game multibet" (FootySuperTips rows 190 and 198) become Single game multibet. All other labels are kept as written: Single, Double, Treble, Accumulator, Lucky 15, Single game multibet, and Single game multibet double, treble and accumulator. *Verified:* FootySuperTips rows 190 and 198 each combine two markets within one match, so they are single game multibets.
 
 ## 6. Data-quality flags (not exclusions)
 
@@ -152,7 +154,9 @@ Missing or invalid odds, dates or promotion counts never remove an otherwise set
 | update_label_unrecognised | 12 | See the update map above |
 | suspected_duplicate_review | 44 | See section 3 |
 
-No recommendation row has a missing or invalid date, bet type or promotion count. Valid odds exist for 3,552 of the 3,558 settled picks, which supports the equal-stake return calculations.
+No recommendation row has a missing or invalid date, bet type or promotion count. Valid odds exist for 3,552 of the 3,558 settled picks, including all 168 explicit updates. The six settled picks without usable odds are all losses: PaddyPower 389, Winners Enclosure 22, and My Racing Tips 28, 178, 288 and 538. They stay in the win-rate analysis but must be left out of the equal-stake returns sample.
+
+Two odds are extreme but match the source's Decimal Odds column exactly, so they are kept: PaddyPower row 711 at 1.005 ("England to win" against Tonga) and My Racing Tips row 161 at 5,005 (a four-horse accumulator).
 
 ## 7. Results
 
@@ -166,20 +170,20 @@ No recommendation row has a missing or invalid date, bet type or promotion count
 | FootyAccumulators | Aff | 99 | 97 | 11 / 86 | 2 (1/1/0/0) | 4 / 0 | 11.34% | 100% | +88.66 |
 | FootySuperTips | Aff | 690 | 679 | 155 / 524 | 11 (4/7/0/0) | 20 / 1 | 22.83% | 95.24% | +72.41 |
 | Winners Enclosure | Aff | 361 | 343 | 80 / 263 | 18 (18/0/0/0) | 50 / 10 | 23.32% | 83.33% | +60.01 |
-| My Racing Tips | Aff | 679 | 660 | 116 / 544 | 19 (12/0/0/7) | 49 / 17 | 17.58% | 74.24% | +56.66 |
+| My Racing Tips | Aff | 679 | 660 | 116 / 544 | 19 (12/0/0/7) | 49 / 17 | 17.58% | 74.24% | +56.67 |
 | Football Tips | Aff | 126 | 125 | 29 / 96 | 1 (1/0/0/0) | 12 / 0 | 23.20% | 100% | +76.80 |
-| **Total** | | **3,905** | **3,558** | **715 / 2,843** | **347** | **140 / 28** | | | |
+| **Pooled** | | **3,905** | **3,558** | **715 / 2,843** | **347** | **140 / 28** | **20.10%** | **83.33%** | **+63.24** |
 
 **Overall:**
 - 3,905 recommendation rows: 3,558 settled plus 347 excluded.
 - Excluded rows break down as 42 void, 292 unresolved (N/A), 6 blank and 7 mixed.
 - There are 168 explicit updates on settled picks. All Yes updates fall on settled picks.
-- There are 2 partial updates, both on Winners Enclosure losses. These are used only in the sensitivity analysis.
-- PaddyPower, Bet365 and William Hill never posted an explicit update, so their update-only rates are undefined.
+- There are 2 partial updates, both on Winners Enclosure losses (rows 59 and 82). These are used only in the sensitivity analysis. Including them changes Winners Enclosure from 50/60 (83.33%) to 50/62 (80.65%), and the pooled rate from 140/168 (83.33%) to 140/170 (82.35%).
+- PaddyPower, Bet365 and William Hill have no recorded explicit updates, so their update-only rates are undefined. Blank workbook fields do not confirm that no update was posted.
 
 These figures describe the observed record only. They do not measure follower exposure, beliefs or decisions.
 
-## 8. Validation (all passed, Dec 2, 2026)
+## 8. Validation (all passed, Dec 3, 2026)
 
 The script prints PASS or FAIL for each check below and exits with code 1 if any check fails:
 
@@ -214,15 +218,21 @@ The script prints PASS or FAIL for each check below and exits with code 1 if any
 | My Racing Tips | 115/539 | 116/544 |
 | FootyAccumulators | 10/87 | 11/86 |
 
-Each difference corresponds to raw spelling variants that this script maps: "Win␠", "Won", "Wins", "Wiin", "Lose␠", "Loss", "Lost" and "Los". The authors' formulas appear to count only exact labels. The FootyAccumulators difference cannot come from labels, because its raw labels are exactly 11 "Win" and 86 "Lose", which also matches the pilot. *Flagged for verification.*
+The authors' totals come from helper formulas in each account sheet. Column K is `=IF(E="lose",-1,0)` and column M is `=IF(E="win",1,0)`, and both are summed over the whole column. Excel ignores case in these comparisons but not trailing spaces or alternative spellings. Checking every helper cell explains each difference:
+
+- **Spelling variants (Bet365, FootySuperTips, My Racing Tips, and part of PaddyPower and Coral).** The formulas skip "Win␠", "Won", "Wins", "Wiin", "Lose␠", "Loss", "Lost" and "Los", which this script maps.
+- **Missing helper formulas (PaddyPower and Coral).** PaddyPower row 994 and Coral row 314 are both recorded as "Lose", but their helper cells are blank. That is why the authors' loss totals (749 and 248) are one below the exact "Lose" counts (750 and 249).
+- **Formula pointing at the wrong sheet (FootyAccumulators).** Row 86, "Man United vs Arsenal - Draw" at 3.60, is recorded as "Win". Its helper cells reference `FootySuperTips!E565` instead of its own row, so the authors counted it as a loss. The match ended 1–1, so the recorded Win is correct. This also explains the published 10.31% (10/97) settled rate and 44.10% stake loss for this account.
+
+The cleaned data uses the recorded row-level labels: FootyAccumulators is **11/97 (11.34%)**. When reporting it, note that the published study shows 10/97 because of this formula error in the source.
 
 ## 9. How to run
 
-From the `Group Project` folder:
+From the repository root:
 
 ```bash
 python3 -m venv .venv
-.venv/bin/pip install pandas openpyxl
+.venv/bin/pip install -r requirements.txt
 .venv/bin/python Data/preprocess_bets.py
 ```
 
@@ -248,17 +258,22 @@ Versions used: Python 3.14, pandas 3.1.2, openpyxl 3.1.5. The run takes about 15
 - **Exclusions.** Unresolved, void, blank and mixed-result bets (347 rows) are excluded from win rates. 284 of the 292 unresolved rows belong to operators, so operator settled records are a smaller share of what they advertised.
 - **Ten accounts only.** Operator versus affiliate patterns describe these accounts. They do not generalize to all accounts.
 
-## 11. Open verification items
+## 11. Verification items and resolution
 
-1. Confirm the account-type assignment (section 2).
-2. Review the 44 `suspected_duplicate_review` rows (section 3).
-3. Confirm mapping "Same game multibet" to Single game multibet (section 5).
-4. Confirm the treatment of William Hill "N/A" and PaddyPower "Price boost" update values as UNKNOWN.
-5. Review the FootyAccumulators difference from the authors' `Summaries` sheet (section 8).
-6. Spot-check odds and exclusions against the workbook.
+| Item | Resolution (Dec 3, 2026) |
+|---|---|
+| 1. Account types | Confirmed against the published study's Methods and Table 1 (section 2) |
+| 2. 44 suspected duplicates | Retained; nothing identifies them as the same pick (section 3) |
+| 3. "Same game multibet" mapping | Confirmed (section 5) |
+| 4. William Hill "N/A" and PaddyPower "Price boost" updates | Kept as UNKNOWN (section 5) |
+| 5. FootyAccumulators vs the authors' totals | Explained by a wrong-sheet formula in the source; recorded 11/86 kept (section 8) |
+| 6. Odds and exclusions | Internal checks passed; the six unusable odds and two extreme odds are documented (section 6) |
+| Rounding | `win_rate_difference_pp` now computed from unrounded fractions; My Racing Tips is 56.67, not 56.66 |
+| Citation | Corrected to Houghton & Moss (2023) (section 1) |
 
 ## 12. Version log
 
 | Version | Date | Change |
 |---|---|---|
 | v0.1 | Dec 2, 2026 | Initial combined dataset, all validation checks passed; awaiting independent verification |
+| v0.2 | Dec 3, 2026 | Data audit corrections: gap rounding fix (My Racing Tips only), citation, wording, and source root causes for the differences from the authors' totals. Row-level data unchanged. |

@@ -41,7 +41,7 @@ Use Scott Houghton's public SocialMediaBetTracker workbook covering five UK gamb
 
 - [Download the workbook](https://data.mendeley.com/public-files/datasets/jwwkwj9wpc/files/c8ce4741-27c6-42ee-8061-301e65b4c9dd/file_downloaded)
 - [Dataset description](https://data.mendeley.com/datasets/jwwkwj9wpc/1)
-- [Published observational study by Houghton and McNeil](https://nrl.northumbria.ac.uk/id/eprint/49952/8/Assessing%20the%20bets%20advertised%20on%20Twitter%20by%20gambling%20operators%20and%20gambling%20affiliates%20an%20observational%20study%20incorporating%20simulation%20data%20to.pdf)
+- [Published observational study by Houghton and Moss](https://nrl.northumbria.ac.uk/id/eprint/49952/8/Assessing%20the%20bets%20advertised%20on%20Twitter%20by%20gambling%20operators%20and%20gambling%20affiliates%20an%20observational%20study%20incorporating%20simulation%20data%20to.pdf)
 - [WHO overview of gambling harms](https://www.who.int/news-room/fact-sheets/detail/gambling)
 
 Available fields include account worksheet, bet description, first promotion date, bet type, decimal odds, outcome, number of promotions and whether followers received an outcome update.

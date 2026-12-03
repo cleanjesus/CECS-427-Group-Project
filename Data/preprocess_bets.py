@@ -333,8 +333,8 @@ def account_summary(df):
             "explicit_update_rate_wins_pct": pct(uw, wins),
             "explicit_update_rate_losses_pct": pct(ul, losses),
         }
-        wr, ur = row["settled_win_rate_pct"], row["explicit_update_win_rate_pct"]
-        row["win_rate_difference_pp"] = round(ur - wr, 2) if wr is not None and ur is not None else None
+        row["win_rate_difference_pp"] = (round(100.0 * (uw / (uw + ul) - wins / settled), 2)
+                                         if settled and uw + ul else None)
         rate_cols = [c for c in row if c.endswith("_pct") or c.endswith("_pp")]
         row["undefined_rates"] = ";".join(c for c in rate_cols if row[c] is None)
         rows.append(row)

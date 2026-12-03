@@ -34,7 +34,7 @@ Sports betting accounts often post their wins but rarely follow up on their loss
 
 ## The dataset
 
-The source is Houghton's [SocialMediaBetTracker](https://data.mendeley.com/datasets/jwwkwj9wpc/1) workbook. It records bets advertised on Twitter by five UK gambling operators (SkyBet, PaddyPower, Bet365, Coral and William Hill) and five affiliates (FootyAccumulators, FootySuperTips, Winners Enclosure, My Racing Tips and Football Tips), first advertised between September 16 and 29, 2019.
+The source is Houghton's [SocialMediaBetTracker](https://data.mendeley.com/datasets/jwwkwj9wpc/1) workbook, the data behind [Houghton & Moss (2023)](https://doi.org/10.1080/14459795.2022.2114527). It records bets advertised on Twitter by five UK gambling operators (SkyBet, PaddyPower, Bet365, Coral and William Hill) and five affiliates (FootyAccumulators, FootySuperTips, Winners Enclosure, My Racing Tips and Football Tips), first advertised between September 16 and 29, 2019.
 
 | Stage | Count |
 |---|---:|
@@ -47,7 +47,7 @@ The coding rules that matter for every analysis:
 - **Settled** means an unambiguous win or loss. Void, unresolved and mixed-result bets are excluded with a recorded reason, and no outcome is ever inferred.
 - **Explicit update** means the workbook records "Yes". A blank update field is coded `MISSING`, not "No". The two "Partial" updates are used only in the sensitivity check.
 - **Traceability:** every row keeps its source sheet and Excel row, so `record_id` `footballtips-r2` is row 2 of the Football Tips sheet.
-- **Undefined rates are blank, not 0.** PaddyPower, Bet365 and William Hill posted no explicit updates, so their update-only win rates are undefined.
+- **Undefined rates are blank, not 0.** PaddyPower, Bet365 and William Hill have no recorded explicit updates, so their update-only win rates are undefined.
 
 Full column definitions and every cleaning decision are in [`Data/preprocessing_notes.md`](Data/preprocessing_notes.md).
 
@@ -75,7 +75,9 @@ The script prints PASS or FAIL for 13 checks, including exact reproduction of th
 
 ## Status
 
-The dataset is **v0.1** and is awaiting independent verification. The open questions are listed in section 11 of the preprocessing notes. Once it is verified it becomes v1.0, and everyone should run their analysis on that same version.
+The dataset is **v0.2**. The data audit's corrections are applied and every audit item is resolved (section 11 of the preprocessing notes). It becomes **v1.0** once the audit signs off on this version, and everyone should then use that same version.
+
+One number to report carefully: FootyAccumulators is **11/97 (11.34%)** in our data, while the published study shows 10/97. A formula in the source workbook points at the wrong sheet for one winning bet (details in section 8 of the notes).
 
 ## Limitations
 
