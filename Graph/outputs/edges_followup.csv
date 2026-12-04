@@ -1,0 +1,27 @@
+account,category,bet_type,outcome,weight
+SkyBet,Single | WIN,Single,WIN,1
+SkyBet,Single game multibet | WIN,Single game multibet,WIN,1
+SkyBet,Treble | WIN,Treble,WIN,2
+Coral,Single | WIN,Single,WIN,1
+FootyAccumulators,Single game multibet | WIN,Single game multibet,WIN,2
+FootyAccumulators,Treble | WIN,Treble,WIN,2
+FootySuperTips,Accumulator | WIN,Accumulator,WIN,2
+FootySuperTips,Double | WIN,Double,WIN,4
+FootySuperTips,Single | WIN,Single,WIN,14
+FootySuperTips,Single | LOSS,Single,LOSS,1
+Winners Enclosure,Single | WIN,Single,WIN,49
+Winners Enclosure,Single | LOSS,Single,LOSS,9
+Winners Enclosure,Treble | WIN,Treble,WIN,1
+Winners Enclosure,Treble | LOSS,Treble,LOSS,1
+My Racing Tips,Accumulator | WIN,Accumulator,WIN,1
+My Racing Tips,Accumulator | LOSS,Accumulator,LOSS,2
+My Racing Tips,Double | WIN,Double,WIN,1
+My Racing Tips,Single | WIN,Single,WIN,45
+My Racing Tips,Single | LOSS,Single,LOSS,15
+My Racing Tips,Treble | WIN,Treble,WIN,2
+Football Tips,Accumulator | WIN,Accumulator,WIN,3
+Football Tips,Double | WIN,Double,WIN,1
+Football Tips,Single | WIN,Single,WIN,5
+Football Tips,Single game multibet double | WIN,Single game multibet double,WIN,1
+Football Tips,Single game multibet treble | WIN,Single game multibet treble,WIN,1
+Football Tips,Treble | WIN,Treble,WIN,1

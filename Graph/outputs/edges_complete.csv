@@ -1,0 +1,87 @@
+account,category,bet_type,outcome,weight
+SkyBet,Accumulator | LOSS,Accumulator,LOSS,1
+SkyBet,Double | LOSS,Double,LOSS,9
+SkyBet,Single | WIN,Single,WIN,1
+SkyBet,Single | LOSS,Single,LOSS,6
+SkyBet,Single game multibet | WIN,Single game multibet,WIN,1
+SkyBet,Single game multibet | LOSS,Single game multibet,LOSS,8
+SkyBet,Treble | WIN,Treble,WIN,2
+SkyBet,Treble | LOSS,Treble,LOSS,6
+PaddyPower,Accumulator | LOSS,Accumulator,LOSS,16
+PaddyPower,Double | LOSS,Double,LOSS,9
+PaddyPower,Single | WIN,Single,WIN,158
+PaddyPower,Single | LOSS,Single,LOSS,629
+PaddyPower,Single game multibet | WIN,Single game multibet,WIN,25
+PaddyPower,Single game multibet | LOSS,Single game multibet,LOSS,65
+PaddyPower,Single game multibet double | LOSS,Single game multibet double,LOSS,2
+PaddyPower,Treble | WIN,Treble,WIN,2
+PaddyPower,Treble | LOSS,Treble,LOSS,31
+Bet365,Double | LOSS,Double,LOSS,1
+Bet365,Single | WIN,Single,WIN,50
+Bet365,Single | LOSS,Single,LOSS,178
+Bet365,Single game multibet | WIN,Single game multibet,WIN,8
+Bet365,Single game multibet | LOSS,Single game multibet,LOSS,40
+Coral,Single | WIN,Single,WIN,75
+Coral,Single | LOSS,Single,LOSS,222
+Coral,Single game multibet | LOSS,Single game multibet,LOSS,27
+Coral,Treble | LOSS,Treble,LOSS,1
+William Hill,Double | LOSS,Double,LOSS,1
+William Hill,Single | WIN,Single,WIN,2
+William Hill,Single | LOSS,Single,LOSS,45
+William Hill,Single game multibet | LOSS,Single game multibet,LOSS,33
+FootyAccumulators,Accumulator | LOSS,Accumulator,LOSS,15
+FootyAccumulators,Double | LOSS,Double,LOSS,4
+FootyAccumulators,Single | WIN,Single,WIN,2
+FootyAccumulators,Single | LOSS,Single,LOSS,3
+FootyAccumulators,Single game multibet | WIN,Single game multibet,WIN,3
+FootyAccumulators,Single game multibet | LOSS,Single game multibet,LOSS,18
+FootyAccumulators,Single game multibet accumulator | LOSS,Single game multibet accumulator,LOSS,2
+FootyAccumulators,Single game multibet double | WIN,Single game multibet double,WIN,1
+FootyAccumulators,Single game multibet double | LOSS,Single game multibet double,LOSS,7
+FootyAccumulators,Single game multibet treble | LOSS,Single game multibet treble,LOSS,4
+FootyAccumulators,Treble | WIN,Treble,WIN,5
+FootyAccumulators,Treble | LOSS,Treble,LOSS,33
+FootySuperTips,Accumulator | WIN,Accumulator,WIN,4
+FootySuperTips,Accumulator | LOSS,Accumulator,LOSS,88
+FootySuperTips,Double | WIN,Double,WIN,7
+FootySuperTips,Double | LOSS,Double,LOSS,28
+FootySuperTips,Single | WIN,Single,WIN,136
+FootySuperTips,Single | LOSS,Single,LOSS,382
+FootySuperTips,Single game multibet | WIN,Single game multibet,WIN,7
+FootySuperTips,Single game multibet | LOSS,Single game multibet,LOSS,12
+FootySuperTips,Single game multibet double | LOSS,Single game multibet double,LOSS,5
+FootySuperTips,Single game multibet treble | LOSS,Single game multibet treble,LOSS,1
+FootySuperTips,Treble | WIN,Treble,WIN,1
+FootySuperTips,Treble | LOSS,Treble,LOSS,8
+Winners Enclosure,Accumulator | LOSS,Accumulator,LOSS,20
+Winners Enclosure,Double | LOSS,Double,LOSS,1
+Winners Enclosure,Lucky 15 | LOSS,Lucky 15,LOSS,1
+Winners Enclosure,Single | WIN,Single,WIN,79
+Winners Enclosure,Single | LOSS,Single,LOSS,218
+Winners Enclosure,Single game multibet | LOSS,Single game multibet,LOSS,3
+Winners Enclosure,Single game multibet double | LOSS,Single game multibet double,LOSS,4
+Winners Enclosure,Treble | WIN,Treble,WIN,1
+Winners Enclosure,Treble | LOSS,Treble,LOSS,16
+My Racing Tips,Accumulator | WIN,Accumulator,WIN,1
+My Racing Tips,Accumulator | LOSS,Accumulator,LOSS,29
+My Racing Tips,Double | WIN,Double,WIN,3
+My Racing Tips,Double | LOSS,Double,LOSS,25
+My Racing Tips,Lucky 15 | LOSS,Lucky 15,LOSS,4
+My Racing Tips,Single | WIN,Single,WIN,110
+My Racing Tips,Single | LOSS,Single,LOSS,442
+My Racing Tips,Treble | WIN,Treble,WIN,2
+My Racing Tips,Treble | LOSS,Treble,LOSS,44
+Football Tips,Accumulator | WIN,Accumulator,WIN,5
+Football Tips,Accumulator | LOSS,Accumulator,LOSS,23
+Football Tips,Double | WIN,Double,WIN,3
+Football Tips,Double | LOSS,Double,LOSS,20
+Football Tips,Single | WIN,Single,WIN,13
+Football Tips,Single | LOSS,Single,LOSS,29
+Football Tips,Single game multibet | WIN,Single game multibet,WIN,3
+Football Tips,Single game multibet | LOSS,Single game multibet,LOSS,1
+Football Tips,Single game multibet double | WIN,Single game multibet double,WIN,1
+Football Tips,Single game multibet double | LOSS,Single game multibet double,LOSS,6
+Football Tips,Single game multibet treble | WIN,Single game multibet treble,WIN,1
+Football Tips,Single game multibet treble | LOSS,Single game multibet treble,LOSS,4
+Football Tips,Treble | WIN,Treble,WIN,3
+Football Tips,Treble | LOSS,Treble,LOSS,13
