@@ -1,0 +1,53 @@
+dataset,node,node_type,isolated,incident_weight,zero_weight_edge_count
+before,SkyBet,account,False,34.0,0
+before,Accumulator | LOSS,category,False,192.0,0
+before,Double | LOSS,category,False,98.0,0
+before,Single | WIN,category,False,626.0,0
+before,Single | LOSS,category,False,2154.0,0
+before,Single game multibet | WIN,category,False,47.0,0
+before,Single game multibet | LOSS,category,False,207.0,0
+before,Treble | WIN,category,False,16.0,0
+before,Treble | LOSS,category,False,152.0,0
+before,PaddyPower,account,False,937.0,0
+before,Single game multibet double | LOSS,category,False,24.0,0
+before,Bet365,account,False,277.0,0
+before,Coral,account,False,325.0,0
+before,William Hill,account,False,81.0,0
+before,FootyAccumulators,account,False,97.0,0
+before,Single game multibet accumulator | LOSS,category,False,2.0,0
+before,Single game multibet double | WIN,category,False,2.0,0
+before,Single game multibet treble | LOSS,category,False,9.0,0
+before,FootySuperTips,account,False,679.0,0
+before,Accumulator | WIN,category,False,10.0,0
+before,Double | WIN,category,False,13.0,0
+before,Winners Enclosure,account,False,343.0,0
+before,Lucky 15 | LOSS,category,False,5.0,0
+before,My Racing Tips,account,False,660.0,0
+before,Football Tips,account,False,125.0,0
+before,Single game multibet treble | WIN,category,False,1.0,0
+after,SkyBet,account,False,4.0,0
+after,Single | WIN,category,False,115.0,0
+after,Single game multibet | WIN,category,False,3.0,0
+after,Treble | WIN,category,False,8.0,0
+after,Coral,account,False,1.0,0
+after,FootyAccumulators,account,False,4.0,0
+after,FootySuperTips,account,False,21.0,0
+after,Accumulator | WIN,category,False,6.0,0
+after,Double | WIN,category,False,6.0,0
+after,Single | LOSS,category,False,25.0,0
+after,Winners Enclosure,account,False,60.0,0
+after,Treble | LOSS,category,False,1.0,0
+after,My Racing Tips,account,False,66.0,0
+after,Accumulator | LOSS,category,False,2.0,0
+after,Football Tips,account,False,12.0,0
+after,Single game multibet double | WIN,category,False,1.0,0
+after,Single game multibet treble | WIN,category,False,1.0,0
+after,PaddyPower,account,True,0.0,0
+after,Bet365,account,True,0.0,0
+after,William Hill,account,True,0.0,0
+after,Double | LOSS,category,True,0.0,0
+after,Lucky 15 | LOSS,category,True,0.0,0
+after,Single game multibet | LOSS,category,True,0.0,0
+after,Single game multibet accumulator | LOSS,category,True,0.0,0
+after,Single game multibet double | LOSS,category,True,0.0,0
+after,Single game multibet treble | LOSS,category,True,0.0,0

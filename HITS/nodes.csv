@@ -1,0 +1,27 @@
+order,node_id,node_type,label,account_type,bet_type,outcome
+0,SkyBet,account,SkyBet,Operator,,
+1,PaddyPower,account,PaddyPower,Operator,,
+2,Bet365,account,Bet365,Operator,,
+3,Coral,account,Coral,Operator,,
+4,William Hill,account,William Hill,Operator,,
+5,FootyAccumulators,account,FootyAccumulators,Affiliate,,
+6,FootySuperTips,account,FootySuperTips,Affiliate,,
+7,Winners Enclosure,account,Winners Enclosure,Affiliate,,
+8,My Racing Tips,account,My Racing Tips,Affiliate,,
+9,Football Tips,account,Football Tips,Affiliate,,
+10,Accumulator | WIN,category,Accumulator | WIN,,Accumulator,WIN
+11,Accumulator | LOSS,category,Accumulator | LOSS,,Accumulator,LOSS
+12,Double | WIN,category,Double | WIN,,Double,WIN
+13,Double | LOSS,category,Double | LOSS,,Double,LOSS
+14,Lucky 15 | LOSS,category,Lucky 15 | LOSS,,Lucky 15,LOSS
+15,Single | WIN,category,Single | WIN,,Single,WIN
+16,Single | LOSS,category,Single | LOSS,,Single,LOSS
+17,Single game multibet | WIN,category,Single game multibet | WIN,,Single game multibet,WIN
+18,Single game multibet | LOSS,category,Single game multibet | LOSS,,Single game multibet,LOSS
+19,Single game multibet accumulator | LOSS,category,Single game multibet accumulator | LOSS,,Single game multibet accumulator,LOSS
+20,Single game multibet double | WIN,category,Single game multibet double | WIN,,Single game multibet double,WIN
+21,Single game multibet double | LOSS,category,Single game multibet double | LOSS,,Single game multibet double,LOSS
+22,Single game multibet treble | WIN,category,Single game multibet treble | WIN,,Single game multibet treble,WIN
+23,Single game multibet treble | LOSS,category,Single game multibet treble | LOSS,,Single game multibet treble,LOSS
+24,Treble | WIN,category,Treble | WIN,,Treble,WIN
+25,Treble | LOSS,category,Treble | LOSS,,Treble,LOSS
