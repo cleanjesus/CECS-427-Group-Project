@@ -7,7 +7,7 @@ import pandas as pd
 
 PROJECT_DIR = Path(__file__).resolve().parent
 ITERATION_LIMIT = 100
-CONVERGENCE_TOLERANCE = 1e-10
+
 
 
 def normalize(scores):
@@ -97,8 +97,6 @@ def weighted_hits(edges, accounts, categories):
             + [abs(new_hubs[node] - hubs[node]) for node in accounts]
         )
         authorities, hubs = new_authorities, new_hubs
-        if difference < CONVERGENCE_TOLERANCE:
-            break
 
     result.update({
         'hubs': hubs,
@@ -277,80 +275,149 @@ def report_ranking_finding(comparison, results):
 
 
 def build_layout(accounts, categories):
-    layout_graph = nx.Graph()
-    layout_graph.add_nodes_from(accounts)
-    layout_graph.add_nodes_from(categories)
-    positions = nx.bipartite_layout(
-        layout_graph,
-        accounts,
-        align='vertical',
-        scale=2,
-    )
-    return {
-        node: (x * 0.65, y) for node, (x, y) in positions.items()
-    }
+    def column_positions(nodes, x):
+        if len(nodes) == 1:
+            ys = [0.5]
+        else:
+            ys = [
+                0.82 - index * (0.64 / (len(nodes) - 1))
+                for index in range(len(nodes))
+            ]
+        return {node: (x, y) for node, y in zip(nodes, ys)}
+
+    positions = column_positions(accounts, 0.25)
+    positions.update(column_positions(categories, 0.75))
+    return positions
 
 
-def save_graph_image(name, result, accounts, categories, positions):
+def draw_graph_panel(ax, name, result, accounts, categories, positions):
     graph = result['graph']
     hubs = result['hubs'] or {}
     authorities = result['authorities'] or {}
-    if result['skip_reason']:
-        account_labels = {
-            node: f"{node}\nHub: skipped" for node in accounts
-        }
-        category_labels = {
-            node: f"{node}\nAuthority: skipped" for node in categories
-        }
-    else:
-        account_labels = {
-            node: f"{node}\nHub: {hubs.get(node, 0.0):.6f}"
-            for node in accounts
-        }
-        category_labels = {
-            node: f"{node}\nAuthority: {authorities.get(node, 0.0):.6f}"
-            for node in categories
-        }
 
-    highlighted_nodes = set()
     if authorities:
         best_authority = max(authorities.values())
-        highlighted_nodes = {
+        highlighted_authorities = {
             node for node, score in authorities.items()
             if score == best_authority
         }
+    else:
+        highlighted_authorities = set()
 
-    plt.figure(figsize=(16, 24))
-    nx.draw(
+    hub_scores = [hubs.get(node, 0.0) for node in accounts]
+    authority_scores = [authorities.get(node, 0.0) for node in categories]
+
+    nx.draw_networkx_nodes(
         graph,
         positions,
-        with_labels=False,
-        node_color=[
-            'green' if node in highlighted_nodes else 'lightblue'
-            for node in graph.nodes
-        ],
-        node_size=1800,
-        edge_color='gray',
-        arrows=True,
-        arrowsize=12,
+        nodelist=accounts,
+        node_size=[120 + 420 * score for score in hub_scores],
+        node_color='#96a5a5',
+        edgecolors='#6e7d7d',
+        linewidths=0.5,
+        ax=ax,
     )
-    for labels, alignment in (
-        (account_labels, 'left'),
-        (category_labels, 'right'),
-    ):
-        nx.draw_networkx_labels(
-            graph,
-            positions,
-            labels=labels,
-            font_size=9,
-            font_weight='bold',
-            horizontalalignment=alignment,
+    nx.draw_networkx_nodes(
+        graph,
+        positions,
+        nodelist=categories,
+        node_size=[
+            120 + 520 * authorities.get(node, 0.0)
+            for node in categories
+        ],
+        node_color=[
+            '#43b581' if node in highlighted_authorities else '#96a5a5'
+            for node in categories
+        ],
+        edgecolors=[
+            '#27936a' if node in highlighted_authorities else '#6e7d7d'
+            for node in categories
+        ],
+        linewidths=0.8,
+        ax=ax,
+    )
+
+    edge_widths = []
+    edge_colors = []
+    for source, target, data in graph.edges(data=True):
+        weight = float(data['weight'])
+        edge_widths.append(0.35 + 1.35 * min(weight / 100.0, 1.0))
+        edge_colors.append('#7f8c8c')
+
+    nx.draw_networkx_edges(
+        graph,
+        positions,
+        width=edge_widths,
+        edge_color=edge_colors,
+        alpha=0.48,
+        arrows=False,
+        ax=ax,
+    )
+
+    account_labels = {
+        node: f"{node} ({hubs.get(node, 0.0):.3f})"
+        if hubs else node
+        for node in accounts
+    }
+    category_labels = {
+        node: f"{node} ({authorities.get(node, 0.0):.3f})"
+        if authorities else node
+        for node in categories
+    }
+    nx.draw_networkx_labels(
+        graph,
+        positions,
+        labels=account_labels,
+        font_size=4.8,
+        font_color='#4a5454',
+        font_weight='normal',
+        horizontalalignment='right',
+        verticalalignment='center',
+        ax=ax,
+    )
+    nx.draw_networkx_labels(
+        graph,
+        positions,
+        labels=category_labels,
+        font_size=4.8,
+        font_color='#4a5454',
+        font_weight='normal',
+        horizontalalignment='left',
+        verticalalignment='center',
+        ax=ax,
+    )
+
+    title = 'Before' if name == 'before' else 'After'
+    ax.set_title(title, fontsize=9.5, loc='center', pad=10, fontweight='bold')
+    ax.set_xlim(0.02, 0.98)
+    ax.set_ylim(0.10, 0.90)
+    ax.axis('off')
+    ax.margins(0)
+
+
+def save_comparison_graph(results, accounts, categories, positions):
+    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.2), dpi=200)
+    fig.patch.set_facecolor('white')
+
+    for ax, name in zip(axes, ('before', 'after')):
+        draw_graph_panel(
+            ax, name, results[name], accounts, categories, positions
         )
 
-    plt.title(f"{name.title()} graph")
+    plt.tight_layout(pad=1.5, w_pad=1.2)
+    image_path = PROJECT_DIR / 'graph_comparison.png'
+    fig.savefig(image_path, dpi=200, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
+    print(f"Comparison graph image: {image_path}")
+
+
+def save_graph_image(name, result, accounts, categories, positions):
+    fig, ax = plt.subplots(figsize=(7.2, 5.4), dpi=200)
+    draw_graph_panel(ax, name, result, accounts, categories, positions)
+    fig.tight_layout()
     image_path = PROJECT_DIR / f'graph_{name}.png'
-    plt.savefig(image_path, dpi=200, bbox_inches='tight')
-    plt.close()
+    fig.savefig(image_path, dpi=200, bbox_inches='tight', facecolor='white')
+    plt.close(fig)
     print(f"{name.title()} graph image: {image_path}")
 
 
@@ -374,8 +441,7 @@ def main():
     report_ranking_finding(comparison, results)
 
     positions = build_layout(accounts, categories)
-    for name, result in results.items():
-        save_graph_image(name, result, accounts, categories, positions)
+    save_comparison_graph(results, accounts, categories, positions)
 
 
 if __name__ == '__main__':
