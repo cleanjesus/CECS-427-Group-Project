@@ -1,0 +1,26 @@
+MEMBER 7 - PARTIAL UPDATE ANALYSIS
+============================================================
+
+PARTIAL UPDATE RECORDS
+Number of partial updates: 2
+Account: Winners Enclosure | Outcome: LOSS
+Account: Winners Enclosure | Outcome: LOSS
+
+EXCLUDING PARTIAL UPDATES
+Explicit updates: 168
+Wins: 140
+Losses: 28
+Win rate: 83.33%
+
+INCLUDING PARTIAL UPDATES
+Combined updates: 170
+Wins: 140
+Losses: 30
+Win rate: 82.35%
+
+SENSITIVITY COMPARISON
+Change in win rate: -0.98 percentage points
+
+INTERPRETATION
+Including partial updates lowers the update-only win rate because the partial records are losses.
+The primary analysis uses explicit YES updates. Including partial updates is a separate sensitivity check.

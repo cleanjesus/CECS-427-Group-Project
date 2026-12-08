@@ -1,0 +1,61 @@
+MEMBER 7 - ROBUSTNESS ANALYSIS
+======================================================================
+
+ORIGINAL POOLED RESULTS
+Accounts: 10
+Settled picks: 3558
+Complete-record win rate: 20.10%
+Explicit updates: 168
+Explicit-update wins: 140
+Explicit-update losses: 28
+Explicit-update win rate: 83.33%
+
+ACCOUNT-BY-ACCOUNT COMPARISON
+Bet365: Complete rate = 20.94%, Explicit-update rate = N/A, Updates = 0
+Coral: Complete rate = 23.08%, Explicit-update rate = 100.00%, Updates = 1
+Football Tips: Complete rate = 23.20%, Explicit-update rate = 100.00%, Updates = 12
+FootyAccumulators: Complete rate = 11.34%, Explicit-update rate = 100.00%, Updates = 4
+FootySuperTips: Complete rate = 22.83%, Explicit-update rate = 95.24%, Updates = 21
+My Racing Tips: Complete rate = 17.58%, Explicit-update rate = 74.24%, Updates = 66
+PaddyPower: Complete rate = 19.74%, Explicit-update rate = N/A, Updates = 0
+SkyBet: Complete rate = 11.76%, Explicit-update rate = 100.00%, Updates = 4
+William Hill: Complete rate = 2.47%, Explicit-update rate = N/A, Updates = 0
+Winners Enclosure: Complete rate = 23.32%, Explicit-update rate = 83.33%, Updates = 60
+
+ACCOUNTS WITH THE MOST EXPLICIT UPDATES
+My Racing Tips: 66 explicit updates
+Winners Enclosure: 60 explicit updates
+FootySuperTips: 21 explicit updates
+Football Tips: 12 explicit updates
+FootyAccumulators: 4 explicit updates
+SkyBet: 4 explicit updates
+Coral: 1 explicit updates
+Bet365: 0 explicit updates
+PaddyPower: 0 explicit updates
+William Hill: 0 explicit updates
+
+LEAVE-ONE-ACCOUNT-OUT ANALYSIS
+Exclude Bet365: Complete rate = 20.02%, Explicit-update rate = 83.33%
+Exclude Coral: Complete rate = 19.80%, Explicit-update rate = 83.23%
+Exclude Football Tips: Complete rate = 19.98%, Explicit-update rate = 82.05%
+Exclude FootyAccumulators: Complete rate = 20.34%, Explicit-update rate = 82.93%
+Exclude FootySuperTips: Complete rate = 19.45%, Explicit-update rate = 81.63%
+Exclude My Racing Tips: Complete rate = 20.67%, Explicit-update rate = 89.22%
+Exclude PaddyPower: Complete rate = 20.22%, Explicit-update rate = 83.33%
+Exclude SkyBet: Complete rate = 20.18%, Explicit-update rate = 82.93%
+Exclude William Hill: Complete rate = 20.51%, Explicit-update rate = 83.33%
+Exclude Winners Enclosure: Complete rate = 19.75%, Explicit-update rate = 83.33%
+
+LEAVE-ONE-ACCOUNT-OUT RANGES
+Complete-record win rate: 19.45% to 20.67%
+Explicit-update win rate: 81.63% to 89.22%
+
+ROBUSTNESS INTERPRETATION
+The explicit-update win rate remains substantially higher than the complete-record win rate after removing any one account.
+The pooled pattern is therefore not dependent on a single account, although account-level update rates vary.
+
+ROBUSTNESS SUMMARY
+Original result: 20.10% complete-record rate; 83.33% explicit-update rate
+Including partial updates: 20.10% complete-record rate; 82.35% update-only rate
+Leave-one-out complete-record range: 19.45% to 20.67%
+Leave-one-out explicit-update range: 81.63% to 89.22%

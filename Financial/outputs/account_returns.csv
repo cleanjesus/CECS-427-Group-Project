@@ -1,0 +1,11 @@
+account,account_type,complete_settled_picks,complete_included_picks,complete_excluded_invalid_odds,complete_wins,complete_losses,complete_total_staked,complete_gross_payout,complete_net_profit,complete_roi_pct,complete_largest_win_odds,complete_roi_excl_largest_win_pct,update_settled_picks,update_included_picks,update_excluded_invalid_odds,update_wins,update_losses,update_total_staked,update_gross_payout,update_net_profit,update_roi_pct,update_largest_win_odds,update_roi_excl_largest_win_pct,roi_difference_pp
+SkyBet,Operator,34,34,0,4,30,34,15.0,-19.0,-55.88,5.5,-71.21,4,4,0,4,0,4,15.0,11.0,275.0,5.5,216.67,330.88
+PaddyPower,Operator,937,936,1,185,751,936,760.13,-175.87,-18.79,51.0,-24.16,0,0,0,0,0,0,0.0,0.0,,,,
+Bet365,Operator,277,277,0,58,219,277,242.86,-34.14,-12.32,17.0,-18.17,0,0,0,0,0,0,0.0,0.0,,,,
+Coral,Operator,325,325,0,75,250,325,267.1,-57.9,-17.81,17.0,-22.81,1,1,0,1,0,1,1.7,0.7,70.0,1.7,,87.81
+William Hill,Operator,81,81,0,2,79,81,7.85,-73.15,-90.31,6.0,-97.69,0,0,0,0,0,0,0.0,0.0,,,,
+FootyAccumulators,Affiliate,97,97,0,11,86,97,57.82,-39.18,-40.39,12.0,-52.27,4,4,0,4,0,4,17.96,13.96,349.12,7.0,265.5,389.51
+FootySuperTips,Affiliate,679,679,0,155,524,679,527.68,-151.32,-22.29,16.0,-24.53,21,21,0,20,1,21,59.51,38.51,183.37,12.54,134.84,205.65
+Winners Enclosure,Affiliate,343,342,1,80,262,342,318.17,-23.83,-6.97,26.0,-14.32,60,60,0,50,10,60,203.03,143.03,238.38,26.0,200.05,245.35
+My Racing Tips,Affiliate,660,656,4,116,540,656,567.81,-88.19,-13.44,34.0,-18.5,66,66,0,49,17,66,312.7,246.7,373.78,34.0,328.76,387.22
+Football Tips,Affiliate,125,125,0,29,96,125,198.82,73.82,59.05,51.0,19.21,12,12,0,12,0,12,126.8,114.8,956.67,51.0,589.09,897.61

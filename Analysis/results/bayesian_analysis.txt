@@ -1,0 +1,190 @@
+MEMBER 7 - BAYESIAN ANALYSIS
+=================================================================
+
+OVERALL DATASET
+Settled picks: 3558
+Wins: 715
+Losses: 2843
+Explicit updates: 168
+Overall win rate P(W): 20.10%
+Updated win rate P(W|U): 83.33%
+Difference: 63.24 percentage points
+
+ACCOUNT-LEVEL BAYESIAN RESULTS
+
+-----------------------------------------------------------------
+Bet365
+Settled picks: 277
+Wins: 58
+Losses: 219
+Explicit updates: 0
+Updated wins: 0
+Updated losses: 0
+P(W): 20.94%
+P(U|W): 0.00%
+P(U|L): 0.00%
+P(U): 0.00%
+P(W|U): N/A
+Updated vs. overall gap: N/A (no explicit updates)
+
+-----------------------------------------------------------------
+Coral
+Settled picks: 325
+Wins: 75
+Losses: 250
+Explicit updates: 1
+Updated wins: 1
+Updated losses: 0
+P(W): 23.08%
+P(U|W): 1.33%
+P(U|L): 0.00%
+P(U): 0.31%
+P(W|U): 100.00%
+Updated vs. overall gap: +76.92 percentage points
+
+-----------------------------------------------------------------
+Football Tips
+Settled picks: 125
+Wins: 29
+Losses: 96
+Explicit updates: 12
+Updated wins: 12
+Updated losses: 0
+P(W): 23.20%
+P(U|W): 41.38%
+P(U|L): 0.00%
+P(U): 9.60%
+P(W|U): 100.00%
+Updated vs. overall gap: +76.80 percentage points
+
+-----------------------------------------------------------------
+FootyAccumulators
+Settled picks: 97
+Wins: 11
+Losses: 86
+Explicit updates: 4
+Updated wins: 4
+Updated losses: 0
+P(W): 11.34%
+P(U|W): 36.36%
+P(U|L): 0.00%
+P(U): 4.12%
+P(W|U): 100.00%
+Updated vs. overall gap: +88.66 percentage points
+
+-----------------------------------------------------------------
+FootySuperTips
+Settled picks: 679
+Wins: 155
+Losses: 524
+Explicit updates: 21
+Updated wins: 20
+Updated losses: 1
+P(W): 22.83%
+P(U|W): 12.90%
+P(U|L): 0.19%
+P(U): 3.09%
+P(W|U): 95.24%
+Updated vs. overall gap: +72.41 percentage points
+
+-----------------------------------------------------------------
+My Racing Tips
+Settled picks: 660
+Wins: 116
+Losses: 544
+Explicit updates: 66
+Updated wins: 49
+Updated losses: 17
+P(W): 17.58%
+P(U|W): 42.24%
+P(U|L): 3.12%
+P(U): 10.00%
+P(W|U): 74.24%
+Updated vs. overall gap: +56.67 percentage points
+
+-----------------------------------------------------------------
+PaddyPower
+Settled picks: 937
+Wins: 185
+Losses: 752
+Explicit updates: 0
+Updated wins: 0
+Updated losses: 0
+P(W): 19.74%
+P(U|W): 0.00%
+P(U|L): 0.00%
+P(U): 0.00%
+P(W|U): N/A
+Updated vs. overall gap: N/A (no explicit updates)
+
+-----------------------------------------------------------------
+SkyBet
+Settled picks: 34
+Wins: 4
+Losses: 30
+Explicit updates: 4
+Updated wins: 4
+Updated losses: 0
+P(W): 11.76%
+P(U|W): 100.00%
+P(U|L): 0.00%
+P(U): 11.76%
+P(W|U): 100.00%
+Updated vs. overall gap: +88.24 percentage points
+
+-----------------------------------------------------------------
+William Hill
+Settled picks: 81
+Wins: 2
+Losses: 79
+Explicit updates: 0
+Updated wins: 0
+Updated losses: 0
+P(W): 2.47%
+P(U|W): 0.00%
+P(U|L): 0.00%
+P(U): 0.00%
+P(W|U): N/A
+Updated vs. overall gap: N/A (no explicit updates)
+
+-----------------------------------------------------------------
+Winners Enclosure
+Settled picks: 343
+Wins: 80
+Losses: 263
+Explicit updates: 60
+Updated wins: 50
+Updated losses: 10
+P(W): 23.32%
+P(U|W): 62.50%
+P(U|L): 3.80%
+P(U): 17.49%
+P(W|U): 83.33%
+Updated vs. overall gap: +60.01 percentage points
+
+=================================================================
+FOOTBALL TIPS - WORKED BAYES' RULE EXAMPLE
+=================================================================
+Complete record: 29 wins and 96 losses
+Explicit updates: 12 wins and 0 losses
+
+Step 1: Calculate P(W)
+P(W) = 29 / 125 = 0.2320 (23.20%)
+
+Step 2: Calculate P(U|W)
+P(U|W) = 12 / 29 = 0.4138 (41.38%)
+
+Step 3: Calculate P(U)
+P(U) = 12 / 125 = 0.0960 (9.60%)
+
+Step 4: Apply Bayes' rule
+P(W|U) = P(U|W) * P(W) / P(U)
+P(W|U) = (12/29 * 29/125) / (12/125)
+P(W|U) = 0.096 / 0.096
+P(W|U) = 1.0000 = 100.00%
+
+Step 5: Calculate the percentage-point difference
+100.00% - 23.20% = 76.80 percentage points
+
+Interpretation:
+All 12 explicitly updated Football Tips picks were wins, while the complete record had a 23.20% win rate.
